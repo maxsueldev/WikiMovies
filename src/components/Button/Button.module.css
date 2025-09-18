@@ -1,0 +1,11 @@
+.button {
+  border-radius: 1rem;
+  border: 1px solid var(--gray-color);
+  cursor: pointer;
+  padding: 0.4rem 1.4rem;
+}
+
+.dark {
+  background-color: #232323;
+  color: #ffffff;
+}

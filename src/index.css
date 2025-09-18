@@ -1,0 +1,15 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --blue-color: #4338ca;
+  --gray-color: #e5e5e5;
+  --dark-color: #171717;
+}
+
+a {
+  text-decoration: none;
+}

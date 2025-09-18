@@ -1,0 +1,17 @@
+.dark {
+  background-color: var(--dark-color);
+}
+
+.dark h1 {
+  color: var(--blue-color);
+}
+
+.main {
+  padding: 1rem 4rem;
+  margin-top: 1rem;
+}
+
+.main h1 {
+  text-align: center;
+  margin-bottom: 2rem;
+}

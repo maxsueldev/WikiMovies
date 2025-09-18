@@ -1,0 +1,22 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--gray-color);
+  padding: 1rem 4rem;
+}
+
+.header a {
+  color: var(--blue-color);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.header .actions {
+  display: flex;
+  gap: 1.6rem;
+}
+
+.dark a {
+  color: #e0e7ff;
+}

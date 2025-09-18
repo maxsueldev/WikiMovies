@@ -1,0 +1,17 @@
+.moviesList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.paginate {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 2rem 0;
+}
+
+.spanPage {
+  color: #808080;
+  margin: 0 0.6rem;
+}
