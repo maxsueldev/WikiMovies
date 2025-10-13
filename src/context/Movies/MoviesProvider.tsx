@@ -11,6 +11,7 @@ export function MoviesProvider({ children }: MoviesProviderProps) {
   const API_KEY = import.meta.env.VITE_API_KEY;
 
   const [movies, setMovies] = useState<Movie[]>([]);
+  const [movieData, setMovieData] = useState<Movie | null>(null);
   const [page, setPage] = useState<number>(1);
   const [totalPages, setTotalPages] = useState<number>(1);
   const [searchTerm, setSearchTerm] = useState<string>("");
@@ -26,28 +27,41 @@ export function MoviesProvider({ children }: MoviesProviderProps) {
     }
   };
 
-  const searchMovies = async (query: string) => {
+  const searchMovies = async (query: string, pageNumber: number = 1) => {
     if (!query.trim()) return;
 
     const url = `${BASE_URL}/search/movie?api_key=${API_KEY}&language=pt-BR&query=${encodeURIComponent(
       query
-    )}&page=1`;
+    )}&page=${pageNumber}`;
 
     try {
       const response = await fetch(url);
       const data = await response.json();
       setMovies(data.results);
       setTotalPages(data.total_pages);
-      setPage(1);
+      setPage(pageNumber);
     } catch (err) {
       console.log("Erro na busca:", err);
     }
   };
 
+  const movieDetails = async (id: string) => {
+    try {
+      const response = await fetch(
+        `${BASE_URL}/movie/${id}?api_key=${API_KEY}&language=pt-BR`
+      );
+      const data = await response.json();
+      setMovieData(data);
+    } catch (error) {
+      console.log("Erro ao carregar detalhes do filme:", error);
+    }
+  };
+
   useEffect(() => {
+    if (searchTerm.trim()) return;
     const topRatedUrl = `${BASE_URL}/movie/popular?api_key=${API_KEY}&language=pt-BR&page=${page}`;
     getTopRatedMovies(topRatedUrl);
-  }, [page]);
+  }, [page, searchTerm]);
 
   const nextPage = () => {
     if (page < totalPages) setPage(page + 1);
@@ -61,6 +75,9 @@ export function MoviesProvider({ children }: MoviesProviderProps) {
     <MoviesContext.Provider
       value={{
         movies,
+        movieDetails,
+        movieData,
+        setMovieData,
         prevPage,
         nextPage,
         page,
