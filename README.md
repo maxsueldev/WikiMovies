@@ -1,69 +1,96 @@
-# React + TypeScript + Vite
+# 🎬 WikiMovies
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicação web para explorar filmes, consultar informações e pesquisar títulos, desenvolvida com React e TypeScript e integrada à API do The Movie Database (TMDB).
 
-Currently, two official plugins are available:
+## 🚀 Demonstração
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+**[Acessar WikiMovies](https://wiki-movies-flame.vercel.app/)**
 
-## Expanding the ESLint configuration
+## ✨ Funcionalidades
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- Listagem de filmes populares.
+- Busca de filmes por título.
+- Paginação dos resultados.
+- Página dedicada aos detalhes de cada filme.
+- Consultas à API do TMDB em português do Brasil.
+- Gerenciamento compartilhado dos dados dos filmes com Context API.
+- Gerenciamento de tema por meio de contexto.
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## 🛠️ Tecnologias utilizadas
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+- React
+- TypeScript
+- Vite
+- Context API
+- React Router DOM
+- React Icons
+- CSS Modules
+- The Movie Database (TMDB) API
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## 📸 Capturas de tela
+
+### Tela principal
+
+![Tela principal do WikiMovies](./wiki1.png)
+
+### Detalhes da aplicação
+
+![Segunda captura de tela do WikiMovies](./wiki2.png)
+
+## ⚙️ Como executar localmente
+
+### Pré-requisitos
+
+- Node.js
+- npm
+- Chave de API do TMDB
+
+### 1. Clone o repositório
+
+```bash
+git clone https://github.com/maxsueldev/WikiMovies.git
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### 2. Acesse a pasta do projeto
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+cd WikiMovies
 ```
+
+### 3. Instale as dependências
+
+```bash
+npm install
+```
+
+### 4. Configure as variáveis de ambiente
+
+Crie um arquivo `.env` na raiz do projeto:
+
+```env
+VITE_BASE_URL=https://api.themoviedb.org/3
+VITE_API_KEY=sua_chave_de_api
+```
+
+Substitua `sua_chave_de_api` pela chave obtida no [TMDB](https://www.themoviedb.org/settings/api).
+
+### 5. Inicie a aplicação
+
+```bash
+npm run dev
+```
+
+O Vite exibirá no terminal o endereço local para acessar a aplicação.
+
+## 📦 Scripts disponíveis
+
+| Comando | Descrição |
+|---|---|
+| `npm run dev` | Inicia o servidor de desenvolvimento. |
+| `npm run build` | Executa a verificação TypeScript e gera a versão de produção. |
+| `npm run lint` | Executa o ESLint. |
+| `npm run preview` | Permite visualizar localmente a versão compilada. |
+
+## 🎯 Objetivo do projeto
+
+Projeto pessoal de estudo e prática de desenvolvimento Front-End, com foco em React, TypeScript, consumo de API REST, gerenciamento de estado e navegação entre páginas.
