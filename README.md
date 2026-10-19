@@ -4,7 +4,7 @@ Aplicação web para explorar filmes, consultar informações e pesquisar títul
 
 ## 🚀 Demonstração
 
-**[Acessar WikiMovies](https://wiki-movies-flame.vercel.app/)**
+**[Acessar WikiMovies](https://wiki-movies-max.vercel.app/)**
 
 ## ✨ Funcionalidades
 
@@ -31,11 +31,11 @@ Aplicação web para explorar filmes, consultar informações e pesquisar títul
 
 ### Tela principal
 
-![Tela principal do WikiMovies](./wiki1.png)
+![Tela principal do WikiMovies](./screenshots/tela1.png)
 
 ### Detalhes da aplicação
 
-![Segunda captura de tela do WikiMovies](./wiki2.png)
+![Segunda captura de tela do WikiMovies](./screenshots/tela2.png)
 
 ## ⚙️ Como executar localmente
 
