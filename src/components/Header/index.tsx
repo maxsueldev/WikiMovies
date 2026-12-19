@@ -1,6 +1,6 @@
 import { useContext } from "react";
 import Button from "../Button";
-import InputSearch from "../InputSearch";
+import FormSearch from "../FormSearch";
 import styles from "./Header.module.css";
 import { MdSunny } from "react-icons/md";
 import { FaMoon } from "react-icons/fa";
@@ -11,13 +11,15 @@ const Header = () => {
 
   return (
     <header className={`${styles.header} ${styles[theme]}`}>
-      <a href="/">WikiMovies</a>
-      <div className={styles.actions}>
-        <InputSearch />
+      <a className={styles.brand} href="/">
+        WikiMovies
+      </a>
+      <div className={styles.themeButton}>
         <Button onClick={toggleTheme}>
           {theme === "light" ? <MdSunny /> : <FaMoon />}
         </Button>
       </div>
+      <FormSearch />
     </header>
   );
 };

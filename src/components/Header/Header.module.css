@@ -1,22 +1,51 @@
 .header {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "brand theme"
+    "search search";
   align-items: center;
+  column-gap: 0.75rem;
   border-bottom: 1px solid var(--gray-color);
-  padding: 1rem 4rem;
+  text-align: center;
+  padding: 1.2rem 2rem;
 }
 
-.header a {
+.brand {
+  grid-area: brand;
+  justify-self: start;
   color: var(--blue-color);
-  font-size: 1.25rem;
+  font-size: 1.3rem;
   font-weight: 700;
 }
 
-.header .actions {
-  display: flex;
-  gap: 1.6rem;
+.themeButton {
+  grid-area: theme;
 }
 
-.dark a {
+.header > form {
+  grid-area: search;
+}
+
+.dark .brand {
   color: #e0e7ff;
+}
+
+@media only screen and (min-width: 640px) {
+  .header {
+    padding: 1.2rem 3rem;
+  }
+}
+
+@media only screen and (min-width: 1024px) {
+  .header {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 28rem);
+    grid-template-areas: "brand theme search";
+    text-align: left;
+    padding: 1.2rem 4rem;
+  }
+
+  .brand {
+    font-size: 2rem;
+  }
 }

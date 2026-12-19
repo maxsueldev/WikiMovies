@@ -4,6 +4,7 @@ import MoviesContext from "../../context/Movies/MoviesContext";
 import styles from "./MovieDetails.module.css";
 import formatDate from "../../utils/formatDate";
 import formatRuntime from "../../utils/formatRuntime";
+import Button from "../../components/Button";
 
 const MovieDetails = () => {
   const { id } = useParams();
@@ -32,8 +33,6 @@ const MovieDetails = () => {
   const genreNames = movieData.genres.map((genre) => genre.name).join(", ");
   const runtime = formatRuntime(movieData.runtime);
 
-  console.log(movieData);
-
   return (
     <div
       className={styles.container}
@@ -42,27 +41,27 @@ const MovieDetails = () => {
       }}
     >
       <div className={styles.overlay}>
-        <img
-          className={styles.imagePost}
-          src={image_poster_path}
-          alt="poster_path"
-        />
-        <div className={styles.content}>
-          <div className={styles.heading}>
-            <h2>
-              {movieData.title} ({fullYear})
-            </h2>
-            <p>
-              {release_date} ({movieData.origin_country}) . {genreNames}.{" "}
-              {runtime}
-            </p>
-          </div>
-          <p className={styles.sinopseTitle}>Sinopse:</p>
-          <p className={styles.overview}>{movieData.overview}</p>
+        <div className={styles.details}>
+          <img
+            className={styles.imagePost}
+            src={image_poster_path}
+            alt="poster_path"
+          />
+          <div className={styles.content}>
+            <div className={styles.heading}>
+              <h2>
+                {movieData.title} ({fullYear})
+              </h2>
+              <p>
+                {release_date} ({movieData.origin_country}) . {genreNames}.{" "}
+                {runtime}
+              </p>
+            </div>
+            <p className={styles.sinopseTitle}>Sinopse:</p>
+            <p className={styles.overview}>{movieData.overview}</p>
 
-          <button className={styles.btnToBack} onClick={() => navigate(-1)}>
-            Voltar
-          </button>
+            <Button onClick={() => navigate(-1)}>Voltar</Button>
+          </div>
         </div>
       </div>
     </div>

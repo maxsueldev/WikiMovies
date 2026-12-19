@@ -8,7 +8,7 @@ const Home = () => {
   const { theme } = useContext(ThemeContext);
 
   return (
-    <div className={`${styles.container} ${styles[theme]}`}>
+    <div className={`${styles[theme]}`}>
       <Header />
       <main className={styles.main}>
         <h1>Filmes populares</h1>

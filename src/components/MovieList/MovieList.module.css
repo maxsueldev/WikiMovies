@@ -1,17 +1,25 @@
 .moviesList {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
+  gap: 2rem;
+  justify-content: center;
+  width: 100%;
 }
 
 .paginate {
   display: flex;
   justify-content: center;
   align-items: center;
-  margin: 2rem 0;
+  margin: 0.6rem 0 2rem 0;
 }
 
 .spanPage {
   color: #808080;
   margin: 0 0.6rem;
+}
+
+@media only screen and (min-width: 1024px) {
+  .moviesList {
+    padding-top: 1rem;
+  }
 }

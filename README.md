@@ -70,6 +70,7 @@ Crie um arquivo `.env` na raiz do projeto:
 ```env
 VITE_BASE_URL=https://api.themoviedb.org/3
 VITE_API_KEY=sua_chave_de_api
+VITE_IMG=https://image.tmdb.org/t/p/w500
 ```
 
 Substitua `sua_chave_de_api` pela chave obtida no [TMDB](https://www.themoviedb.org/settings/api).

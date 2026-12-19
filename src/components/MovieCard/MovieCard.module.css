@@ -1,22 +1,31 @@
 .container {
-  width: 12rem;
+  width: fit-content;
+  max-width: 15rem;
+}
+
+.container > a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
 }
 
 .container img {
-  width: 12rem;
+  width: 15rem;
 }
 
 .title {
-  font-size: 1.15rem;
-  line-height: 120%;
+  font-size: 1.3rem;
   font-weight: 600;
+  margin-top: 0.6rem;
 }
 
 .overview {
   color: #808080;
-  font-size: 14px;
-  line-height: 1.16rem;
-  margin: 0.4rem 0;
+  font-size: 0.85rem;
+  line-height: 1rem;
+  text-align: start;
+  margin: 0.2rem 0;
 }
 
 .voteAverage {
@@ -30,4 +39,21 @@
 
 .dark .voteAverage {
   color: #ffffff;
+}
+
+@media only screen and (min-width: 1024px) {
+  .title {
+    font-size: 1.4rem;
+  }
+
+  .overview {
+    font-size: 1.2rem;
+    line-height: 1.5rem;
+    margin-top: 0.6rem;
+  }
+
+  .voteAverage {
+    font-size: 1.2rem;
+    margin-top: 0.4rem;
+  }
 }

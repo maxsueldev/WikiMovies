@@ -1,0 +1,28 @@
+.form {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.input {
+  width: 100%;
+  outline: none;
+  border: 1px solid var(--gray-color);
+  font-size: 0.7rem;
+  padding: 0.3rem 1rem;
+}
+
+.dark input {
+  background-color: #232323;
+  color: #ffffff;
+}
+
+@media only screen and (min-width: 1024px) {
+  .form {
+    margin-top: 0;
+  }
+
+  .input {
+    font-size: 1rem;
+  }
+}

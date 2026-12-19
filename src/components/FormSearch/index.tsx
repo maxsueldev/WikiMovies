@@ -1,10 +1,10 @@
 import { useContext, useState } from "react";
-import styles from "./InputSearch.module.css";
+import styles from "./FormSearch.module.css";
 import MoviesContext from "../../context/Movies/MoviesContext";
 import Button from "../Button";
 import ThemeContext from "../../context/Theme/ThemeContext";
 
-const InputSearch = () => {
+const FormSearch = () => {
   const { theme } = useContext(ThemeContext);
   const { searchMovies } = useContext(MoviesContext);
   const [search, setSearch] = useState<string>("");
@@ -17,7 +17,7 @@ const InputSearch = () => {
   };
 
   return (
-    <form onSubmit={handleSubmit} className={styles[theme]}>
+    <form onSubmit={handleSubmit} className={`${styles[theme]} ${styles.form}`}>
       <input
         type="search"
         placeholder="Buscar filmes..."
@@ -30,4 +30,4 @@ const InputSearch = () => {
   );
 };
 
-export default InputSearch;
+export default FormSearch;

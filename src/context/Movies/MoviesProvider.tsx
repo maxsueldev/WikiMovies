@@ -31,7 +31,7 @@ export function MoviesProvider({ children }: MoviesProviderProps) {
     if (!query.trim()) return;
 
     const url = `${BASE_URL}/search/movie?api_key=${API_KEY}&language=pt-BR&query=${encodeURIComponent(
-      query
+      query,
     )}&page=${pageNumber}`;
 
     try {
@@ -48,7 +48,7 @@ export function MoviesProvider({ children }: MoviesProviderProps) {
   const movieDetails = async (id: string) => {
     try {
       const response = await fetch(
-        `${BASE_URL}/movie/${id}?api_key=${API_KEY}&language=pt-BR`
+        `${BASE_URL}/movie/${id}?api_key=${API_KEY}&language=pt-BR`,
       );
       const data = await response.json();
       setMovieData(data);
